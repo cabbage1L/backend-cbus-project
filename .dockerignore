@@ -1,0 +1,33 @@
+
+# Ignore node modules and debug logs
+node_modules
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Docker / compose / git metadata (don't send build files accidentally)
+Dockerfile
+docker-compose.yml
+.dockerignore
+.git
+.gitignore
+
+# IDE/editor
+.vscode
+.idea
+
+# Build outputs, logs, coverage
+dist
+build
+tmp
+temp
+logs
+*.log
+coverage
+.nyc_output
+

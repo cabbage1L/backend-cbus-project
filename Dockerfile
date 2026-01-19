@@ -1,21 +1,20 @@
-# 1. ใช้ Node.js version 20 แบบน้ำหนักเบา (alpine)
-FROM node:20-alpine
-
-# Set working directory
+# ---- deps ----
+FROM node:20-alpine AS deps
 WORKDIR /app
-
-# Copy package manifests first and install only production deps
 COPY package*.json ./
-RUN npm install --production --silent
+RUN npm ci --omit=dev
 
-# Copy app sources
-COPY . .
-
-# Set production env
+# ---- runner ----
+FROM node:20-alpine AS runner
+WORKDIR /app
 ENV NODE_ENV=production
 
-# Application port
-EXPOSE 3000
+# สร้าง user แบบไม่ใช้ root
+RUN addgroup -S app && adduser -S app -G app
 
-# Start the app
-CMD ["node", "server.js"]
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+USER app
+EXPOSE 3000
+CMD ["node", "src/server.js"]

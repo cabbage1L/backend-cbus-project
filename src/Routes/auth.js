@@ -1,13 +1,12 @@
 import express from 'express';
-import { register } from '../Controllers/authControl.js';
+import { login, register } from '../Controllers/authController.js';
 const router = express.Router();
 
 
 
-router.get('/register', register)
-router.post('/login', ( req,res )=>{
-    res.send('login' ) 
-}) 
+router.post('/register', register)
+router.post('/login', login)
+
 router.post('/logout', ( req,res )=>{
     res.send('logout' ) 
 })

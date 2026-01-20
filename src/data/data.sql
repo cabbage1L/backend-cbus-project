@@ -5,3 +5,23 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- CREATE TABLE IF NOT EXISTS building (
+--     id SERIAL PRIMARY KEY,
+--     code VARCHAR(50) UNIQUE NOT NULL,
+--     name VARCHAR(255) NOT NULL,
+-- );
+
+-- CREATE TABLE IF NOT EXISTS floors (
+--     id SERIAL PRIMARY KEY,
+--     building_id INTEGER REFERENCES building(id),
+--     floor VARCHAR(50) UNIQUE NOT NULL,
+--     name VARCHAR(255) NOT NULL
+-- );
+
+-- CREATE TABLE IF NOT EXISTS rooms (
+--     id SERIAL PRIMARY KEY,
+--     floor_id INTEGER REFERENCES floors(id),
+--     room VARCHAR(50) UNIQUE NOT NULL,
+--     name VARCHAR(255) NOT NULL
+-- );

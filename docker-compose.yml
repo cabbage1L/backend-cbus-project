@@ -17,10 +17,8 @@ services:
       retries: 10
     ports:
       - "5432:5432"
-    # ถ้าไม่อยากให้ DB เปิดออกนอกเครื่อง ให้ "ไม่ต้อง expose port"
-    # ports:
-    #   - "5432:5432"
 
+      
   backend:
     container_name: cbus_backend
     build:
